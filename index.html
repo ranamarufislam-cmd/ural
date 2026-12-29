@@ -40,6 +40,10 @@
     }
     body.sharing > section:not(#shareResult), body.sharing > footer, body.sharing nav { display:none !important; }
     .march { animation: march 1.2s linear infinite; } @keyframes march { to { stroke-dashoffset: -48; } }
+    .cloud { animation: drift 7s ease-in-out infinite alternate; } @keyframes drift { from { transform: translateX(-24px); } to { transform: translateX(30px); } }
+    .pulse { animation: pulse 2s ease-out infinite; } @keyframes pulse { from { box-shadow: 0 0 0 0 rgba(14,165,233,.55); } to { box-shadow: 0 0 0 22px rgba(14,165,233,0); } }
+    .rise { opacity: 0; transform: translateY(40px); transition: opacity .7s, transform .7s; } .rise.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { .cloud, .pulse { animation: none; } .rise { opacity: 1; transform: none; transition: none; } }
   </style>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 </head>
@@ -104,7 +108,7 @@
     <div class="hidden md:flex float-1 absolute top-52 right-28 w-14 h-14 rounded-2xl bg-emerald-500/90 shadow-lg items-center justify-center text-xs font-bold text-white blur-[0.5px]">IMG</div>
 
     <div class="max-w-4xl mx-auto text-center relative z-10">
-      <div class="inline-flex items-center justify-center w-16 h-16 rounded-3xl bg-sky-500 text-white shadow-xl shadow-sky-500/25 mb-6">
+      <div class="inline-flex items-center justify-center w-16 h-16 pulse rounded-3xl bg-sky-500 text-white shadow-xl shadow-sky-500/25 mb-6">
         <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M12 19V5m0 0l-5 5m5-5l5 5" />
         </svg>
@@ -129,9 +133,9 @@
       <div class="mt-14 max-w-2xl mx-auto">
         <svg viewBox="0 0 800 280" class="w-full h-auto drop-shadow-sm">
           <!-- Clouds -->
-          <ellipse cx="180" cy="60" rx="58" ry="22" fill="#ffffff" opacity="0.9" />
-          <ellipse cx="215" cy="52" rx="35" ry="18" fill="#ffffff" opacity="0.9" />
-          <ellipse cx="620" cy="70" rx="50" ry="18" fill="#ffffff" opacity="0.85" />
+          <ellipse class="cloud" cx="180" cy="60" rx="58" ry="22" fill="#ffffff" opacity="0.9" />
+          <ellipse class="cloud" cx="215" cy="52" rx="35" ry="18" fill="#ffffff" opacity="0.9" />
+          <ellipse class="cloud" cx="620" cy="70" rx="50" ry="18" fill="#ffffff" opacity="0.85" />
 
           <!-- Dashed arc path -->
           <path d="M 150 185 Q 400 20 650 185" fill="none" stroke="#0f172a" stroke-width="3.5" stroke-dasharray="10 10" stroke-linecap="round" />
@@ -486,6 +490,12 @@
     new MutationObserver(list => list.forEach(m => m.addedNodes.forEach(paint))).observe(document.body, { childList: true, subtree: true });
     document.getElementById('langBtn').onclick = () => { lang = lang === 'en' ? 'bn' : 'en'; try { localStorage.setItem('lang', lang); } catch (e) {} applyLang(); if (typeof tick === 'function') tick(); };
     applyLang();
+  </script>
+  <script>
+    if ('IntersectionObserver' in window) {
+      const seen = new IntersectionObserver(list => list.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); } }), { threshold: 0.2 });
+      document.querySelectorAll('#steps-section .grid > div').forEach((el, i) => { el.style.transitionDelay = i * 0.2 + 's'; el.classList.add('rise'); seen.observe(el); });
+    }
   </script>
 </body>
 </html>
