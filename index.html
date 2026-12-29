@@ -286,6 +286,10 @@
     const $ = id => document.getElementById(id);
     const words = ['নদী','চাঁদ','মেঘ','পাখি','হাওয়া','ফুল','সুর','আকাশ','পাতা','তারা','ঢেউ','বন','রোদ','শিশির','পাহাড়','নৌকা'];
     const rnd = n => crypto.getRandomValues(new Uint32Array(1))[0] % n;
+    const RTC = { config: { iceServers: [
+      { urls: 'stun:stun.relay.metered.ca:80' },
+      { urls: ['turn:global.relay.metered.ca:80', 'turn:global.relay.metered.ca:80?transport=tcp', 'turn:global.relay.metered.ca:443', 'turns:global.relay.metered.ca:443?transport=tcp'], username: '943210f324ac49a3c5922677', credential: 'YoFd5VWvHT+4D0hz' }
+    ] } };
     const CHUNK = 64 * 1024;
     let host, client;
 
@@ -303,7 +307,7 @@
       const pass = `${words[rnd(16)]}-${10 + rnd(90)}-${words[rnd(16)]}`;
       const id = 'ural-' + Array.from(crypto.getRandomValues(new Uint8Array(8)), b => b.toString(16).padStart(2, '0')).join('');
       let wrong = 0;
-      host = new Peer(id);
+      host = new Peer(id, RTC);
       host.on('open', () => {
         $('shareLink').value = location.href.split('#')[0] + '#' + id;
         $('sharePass').value = pass;
@@ -345,7 +349,7 @@
       let meta, parts = [], got = 0, finished = false;
       const stop = t => { finished = true; status(t); $('catchBtn').disabled = false; };
       status('সরাসরি যুক্ত হচ্ছে...');
-      client = new Peer();
+      client = new Peer(RTC);
       const timer = setTimeout(() => stop('যুক্ত হওয়া যায়নি। অন্য নেটওয়ার্কে চেষ্টা করুন।'), 25000);
       client.on('error', () => { clearTimeout(timer); stop('যুক্ত হওয়া যায়নি। লিংকটি দেখুন, আর পাঠানো পেজ খোলা আছে কিনা নিশ্চিত হোন।'); });
       client.on('open', () => {
