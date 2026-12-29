@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>উড়াল (Ural) — ফাইল ছুড়ে দিন, ওপাশে ধরে নিক</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Hind Siliguri', sans-serif;
+      background: linear-gradient(180deg, #dff1fb 0%, #eef7fc 45%, #ffffff 100%);
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(-4deg); }
+      50% { transform: translateY(-12px) rotate(2deg); }
+    }
+    @keyframes floatReverse {
+      0%, 100% { transform: translateY(0px) rotate(4deg); }
+      50% { transform: translateY(10px) rotate(-2deg); }
+    }
+    @keyframes flyPlane {
+      0% { offset-distance: 0%; opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { offset-distance: 100%; opacity: 0; }
+    }
+    .float-1 { animation: floatSlow 6s ease-in-out infinite; }
+    .float-2 { animation: floatReverse 7s ease-in-out infinite; }
+    .float-3 { animation: floatSlow 8s ease-in-out infinite; }
+    .plane-animate {
+      offset-path: path("M 150 185 Q 400 20 650 185");
+      animation: flyPlane 4.5s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-[#dff1fb]/80 border-b border-sky-200/60">
+    <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-slate-900 text-white flex items-center justify-center shadow-sm">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
+          </svg>
+        </div>
+        <span class="text-2xl font-bold tracking-tight text-slate-900">উড়াল</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-700">
+        <a href="#throw-section" class="hover:text-sky-700 transition">ফাইল পাঠান</a>
+        <a href="#receive-section" class="hover:text-sky-700 transition">ফাইল নেবো</a>
+        <a href="#steps-section" class="hover:text-sky-700 transition">কীভাবে কাজ করে</a>
+        <a href="#faq-section" class="hover:text-sky-700 transition">প্রশ্ন আছে?</a>
+      </nav>
+      <a href="#receive-section" class="px-4 py-2 rounded-full bg-white text-slate-900 border border-slate-200 text-sm font-semibold shadow-sm hover:bg-slate-50 transition">
+        ফাইল নেবো
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative pt-14 pb-20 px-5 overflow-hidden">
+    <!-- Floating blurred file badges (Throw-inspired) -->
+    <div class="hidden md:flex float-1 absolute top-14 left-12 w-16 h-16 rounded-2xl bg-white/80 shadow-lg border border-white items-center justify-center text-xs font-bold text-amber-600 blur-[0.5px]">ZIP</div>
+    <div class="hidden md:flex float-2 absolute top-44 left-24 w-14 h-14 rounded-2xl bg-rose-500/90 shadow-lg items-center justify-center text-xs font-bold text-white blur-[0.5px]">PDF</div>
+    <div class="hidden md:flex float-3 absolute top-20 right-16 w-16 h-16 rounded-2xl bg-indigo-600/90 shadow-lg items-center justify-center text-xs font-bold text-white blur-[0.5px]">MP4</div>
+    <div class="hidden md:flex float-1 absolute top-52 right-28 w-14 h-14 rounded-2xl bg-emerald-500/90 shadow-lg items-center justify-center text-xs font-bold text-white blur-[0.5px]">IMG</div>
+
+    <div class="max-w-4xl mx-auto text-center relative z-10">
+      <div class="inline-flex items-center justify-center w-16 h-16 rounded-3xl bg-sky-500 text-white shadow-xl shadow-sky-500/25 mb-6">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 19V5m0 0l-5 5m5-5l5 5" />
+        </svg>
+      </div>
+      <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold text-slate-900 leading-tight mb-4">
+        ফাইল ছুড়ে দিন,<br />ওপাশে ধরে নিক
+      </h1>
+      <p class="text-lg sm:text-xl text-slate-600 font-medium mb-8">
+        অ্যাকাউন্ট লাগে না। ফাইল কোথাও জমা থাকে না।
+      </p>
+
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <a href="#throw-section" class="px-7 py-3.5 rounded-full bg-slate-900 text-white font-semibold text-base shadow-lg hover:bg-slate-800 transition">
+          ফাইল বাছুন
+        </a>
+        <a href="#receive-section" class="px-7 py-3.5 rounded-full bg-white text-slate-900 border border-slate-200 font-semibold text-base shadow-sm hover:bg-slate-50 transition">
+          ফাইল নেবো
+        </a>
+      </div>
+
+      <!-- Paper Plane Transfer Illustration (Inspired by PDF) -->
+      <div class="mt-14 max-w-2xl mx-auto">
+        <svg viewBox="0 0 800 280" class="w-full h-auto drop-shadow-sm">
+          <!-- Clouds -->
+          <ellipse cx="180" cy="60" rx="58" ry="22" fill="#ffffff" opacity="0.9" />
+          <ellipse cx="215" cy="52" rx="35" ry="18" fill="#ffffff" opacity="0.9" />
+          <ellipse cx="620" cy="70" rx="50" ry="18" fill="#ffffff" opacity="0.85" />
+
+          <!-- Dashed arc path -->
+          <path d="M 150 185 Q 400 20 650 185" fill="none" stroke="#0f172a" stroke-width="3.5" stroke-dasharray="10 10" stroke-linecap="round" />
+
+          <!-- Moving paper plane -->
+          <g class="plane-animate">
+            <path d="M -18 -10 L 20 0 L -18 10 L -10 0 Z" fill="#ffffff" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round" />
+          </g>
+
+          <!-- Left sender -->
+          <circle cx="135" cy="145" r="22" fill="#f3b692" />
+          <path d="M 105 215 Q 105 170 135 170 Q 165 170 165 215 Z" fill="#e65a44" />
+          <rect x="65" y="210" width="140" height="58" rx="10" fill="#13223e" />
+          <rect x="85" y="226" width="22" height="22" rx="3" fill="#facc15" />
+          <rect x="155" y="226" width="22" height="22" rx="3" fill="#facc15" />
+
+          <!-- Right receiver -->
+          <circle cx="665" cy="145" r="22" fill="#b9835b" />
+          <path d="M 635 215 Q 635 170 665 170 Q 695 170 695 215 Z" fill="#1b8a5a" />
+          <rect x="595" y="210" width="140" height="58" rx="10" fill="#13223e" />
+          <rect x="615" y="226" width="22" height="22" rx="3" fill="#facc15" />
+          <rect x="685" y="226" width="22" height="22" rx="3" fill="#facc15" />
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Dropzone Section -->
+  <section id="throw-section" class="py-12 px-5">
+    <div class="max-w-3xl mx-auto">
+      <div id="dropzone" class="bg-white rounded-3xl border-2 border-dashed border-sky-300 shadow-xl shadow-sky-900/5 p-8 sm:p-12 text-center transition hover:border-sky-500 cursor-pointer">
+        <input id="fileInput" type="file" multiple class="hidden" />
+        <div class="w-16 h-16 mx-auto rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center mb-4">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+          </svg>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-2">ফাইল এখানে ছাড়ুন</h2>
+        <p class="text-slate-500 mb-6">অথবা নিচের বাটনে ক্লিক করে আপনার ডিভাইস থেকে ফাইল বাছুন</p>
+        <button type="button" onclick="document.getElementById('fileInput').click()" class="px-6 py-3 rounded-full bg-slate-900 text-white font-semibold hover:bg-slate-800 transition shadow">
+          ফাইল বাছুন
+        </button>
+
+        <!-- Generated Link & Password Result (Hidden initially) -->
+        <div id="shareResult" class="hidden mt-8 pt-8 border-t border-slate-100 text-left">
+          <div class="flex items-center justify-between bg-sky-50 rounded-2xl p-4 mb-4">
+            <div>
+              <p class="text-xs text-slate-500 font-semibold">নির্বাচিত ফাইল</p>
+              <p id="selectedFileName" class="text-base font-bold text-slate-900"></p>
+            </div>
+            <span id="selectedFileSize" class="px-3 py-1 rounded-full bg-white text-sky-700 text-xs font-bold shadow-sm"></span>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200">
+              <p class="text-xs font-semibold text-slate-500 mb-1">শেয়ার লিংক</p>
+              <div class="flex items-center gap-2">
+                <input id="shareLink" type="text" readonly value="" class="w-full bg-transparent text-sm font-semibold text-slate-800 outline-none" />
+                <button type="button" onclick="copyText('shareLink', this)" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800">কপি</button>
+              </div>
+            </div>
+            <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200">
+              <p class="text-xs font-semibold text-slate-500 mb-1">পাসওয়ার্ড</p>
+              <div class="flex items-center gap-2">
+                <input id="sharePass" type="text" readonly value="" class="w-full bg-transparent text-sm font-bold text-sky-700 outline-none" />
+                <button type="button" onclick="copyText('sharePass', this)" class="px-3 py-1.5 rounded-lg bg-sky-600 text-white text-xs font-semibold hover:bg-sky-700">কপি</button>
+              </div>
+            </div>
+          </div>
+          <p id="sendStatus" class="text-sm font-semibold text-sky-700 mt-4 text-center"></p>
+          <p class="text-xs text-slate-500 mt-2 text-center">ওপাশ থেকে ফাইল নেওয়া শেষ না হওয়া পর্যন্ত এই ট্যাবটি খোলা রাখুন।</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Receive File Demo Section -->
+  <section id="receive-section" class="py-12 px-5">
+    <div class="max-w-xl mx-auto bg-white rounded-3xl shadow-xl shadow-slate-900/5 border border-slate-100 p-8 text-center">
+      <span class="inline-block px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold mb-3">রিসিভার ভিউ</span>
+      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-2">কেউ আপনাকে ফাইল ছুড়েছে</h2>
+      <p class="text-slate-500 text-sm mb-6">পাসওয়ার্ডটি লিখে ফাইলটি সরাসরি আপনার ডিভাইসে ধরুন</p>
+
+      <div class="text-left max-w-sm mx-auto">
+        <label class="block text-sm font-semibold text-slate-700 mb-1.5">লিংক</label>
+        <input id="receiveLink" type="text" placeholder="পাওয়া লিংকটি এখানে দিন" class="w-full px-4 py-3 rounded-xl border border-slate-200 outline-none mb-4" />
+        <label class="block text-sm font-semibold text-slate-700 mb-1.5">পাসওয়ার্ড</label>
+        <input id="receivePassInput" type="text" autocomplete="off" placeholder="যেমন: নদী-৪২-চাঁদ" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-sky-500 focus:ring-2 focus:ring-sky-200 outline-none text-slate-900 font-semibold mb-4" />
+        <button id="catchBtn" type="button" onclick="receive()" class="w-full py-3.5 rounded-xl bg-slate-900 text-white font-semibold hover:bg-slate-800 transition shadow">
+          ফাইল ধরুন
+        </button>
+        <div id="files" class="mt-4 space-y-2"></div>
+
+        <div id="downloadProgressWrap" class="hidden mt-5">
+          <div class="flex justify-between text-xs font-semibold text-slate-600 mb-1.5">
+            <span id="downloadStatusText">সরাসরি যুক্ত হচ্ছে...</span>
+            <span id="downloadPercent">0%</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+            <div id="downloadBar" class="h-full bg-sky-500 w-0 transition-all duration-200"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 Steps Section -->
+  <section id="steps-section" class="py-16 px-5">
+    <div class="max-w-5xl mx-auto">
+      <h2 class="text-3xl sm:text-4xl font-bold text-center text-slate-900 mb-10">তিন ধাপেই শেষ</h2>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-white rounded-3xl p-7 shadow-sm border border-slate-100">
+          <div class="w-11 h-11 rounded-2xl bg-sky-100 text-sky-700 font-bold text-xl flex items-center justify-center mb-4">১</div>
+          <h3 class="text-xl font-bold text-slate-900 mb-2">ফাইল বেছে নিন</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">আপনার কম্পিউটার বা ফোন থেকে যেকোনো ফাইল এখানে ড্র্যাগ করে ছাড়ুন অথবা বাছুন।</p>
+        </div>
+        <div class="bg-white rounded-3xl p-7 shadow-sm border border-slate-100">
+          <div class="w-11 h-11 rounded-2xl bg-indigo-100 text-indigo-700 font-bold text-xl flex items-center justify-center mb-4">২</div>
+          <h3 class="text-xl font-bold text-slate-900 mb-2">লিংক আর পাসওয়ার্ড দিন</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">তৈরি হওয়া ছোট লিংক আর বাংলা পাসওয়ার্ডটি যাকে পাঠাতে চান তাকে দিয়ে দিন।</p>
+        </div>
+        <div class="bg-white rounded-3xl p-7 shadow-sm border border-slate-100">
+          <div class="w-11 h-11 rounded-2xl bg-emerald-100 text-emerald-700 font-bold text-xl flex items-center justify-center mb-4">৩</div>
+          <h3 class="text-xl font-bold text-slate-900 mb-2">ওপাশে ফাইল ধরে নিক</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">পাসওয়ার্ড দিলেই ফাইল সরাসরি আপনার ডিভাইস থেকে ওপাশের ডিভাইসে চলে যাবে।</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section id="faq-section" class="py-14 px-5">
+    <div class="max-w-3xl mx-auto">
+      <h2 class="text-3xl font-bold text-center text-slate-900 mb-8">প্রশ্ন আছে?</h2>
+      <div class="space-y-4">
+        <details class="group bg-white rounded-2xl border border-slate-200 p-5 shadow-sm" open>
+          <summary class="flex items-center justify-between cursor-pointer font-bold text-slate-900 text-lg">
+            ফাইল কি কোথাও জমা হয়?
+            <span class="text-slate-400 group-open:rotate-45 transition">+</span>
+          </summary>
+          <p class="text-slate-600 mt-3 text-sm leading-relaxed">না। ফাইল কোনো সার্ভারে আপলোড বা জমা হয় না। এটি সরাসরি আপনার ব্রাউজার থেকে ওপাশের ব্রাউজারে (P2P) পৌঁছে যায়।</p>
+        </details>
+        <details class="group bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <summary class="flex items-center justify-between cursor-pointer font-bold text-slate-900 text-lg">
+            দুজনকেই অনলাইনে থাকতে হবে?
+            <span class="text-slate-400 group-open:rotate-45 transition">+</span>
+          </summary>
+          <p class="text-slate-600 mt-3 text-sm leading-relaxed">হ্যাঁ, যেহেতু ফাইল কোথাও স্টোর করা হয় না, তাই ফাইল পাঠানো শেষ না হওয়া পর্যন্ত দুজনকেই ব্রাউজার ট্যাব খোলা রাখতে হবে।</p>
+        </details>
+        <details class="group bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <summary class="flex items-center justify-between cursor-pointer font-bold text-slate-900 text-lg">
+            টাকা লাগবে?
+            <span class="text-slate-400 group-open:rotate-45 transition">+</span>
+          </summary>
+          <p class="text-slate-600 mt-3 text-sm leading-relaxed">সাধারণ ব্যবহারের জন্য এটি সম্পূর্ণ ফ্রি। কোনো অ্যাকাউন্ট খোলারও দরকার নেই।</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-10 px-5 text-center border-t border-slate-200/70 bg-white">
+    <p class="text-lg font-bold text-slate-900">উড়াল – ফাইল উড়ে যাক</p>
+    <p class="text-xs text-slate-500 mt-1">নিরাপদ • সরাসরি • কোনো অ্যাকাউন্ট ছাড়াই</p>
+  </footer>
+
+  <script>
+    const dropzone = document.getElementById('dropzone');
+    const fileInput = document.getElementById('fileInput');
+    const shareResult = document.getElementById('shareResult');
+    const selectedFileName = document.getElementById('selectedFileName');
+    const selectedFileSize = document.getElementById('selectedFileSize');
+
+        function formatBytes(bytes) {
+      if (bytes === 0) return '0 B';
+      const k = 1024;
+      const sizes = ['B', 'KB', 'MB', 'GB'];
+      const i = Math.floor(Math.log(bytes) / Math.log(k));
+      return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+    }
+
+
+    const $ = id => document.getElementById(id);
+    const words = ['নদী','চাঁদ','মেঘ','পাখি','হাওয়া','ফুল','সুর','আকাশ','পাতা','তারা','ঢেউ','বন','রোদ','শিশির','পাহাড়','নৌকা'];
+    const rnd = n => crypto.getRandomValues(new Uint32Array(1))[0] % n;
+    const CHUNK = 64 * 1024;
+    let host, client;
+
+    function handleFiles(list) {
+      const files = Array.from(list || []);
+      if (!files.length) return;
+      if (host) host.destroy();
+      const total = files.reduce((a, f) => a + f.size, 0);
+      $('selectedFileName').textContent = files.length > 1 ? `${files[0].name} (+আরও ${files.length - 1}টি)` : files[0].name;
+      $('selectedFileSize').textContent = formatBytes(total);
+      $('shareLink').value = $('sharePass').value = '';
+      $('shareResult').classList.remove('hidden');
+      const status = t => $('sendStatus').textContent = t;
+      status('লিংক তৈরি হচ্ছে...');
+      const pass = `${words[rnd(16)]}-${10 + rnd(90)}-${words[rnd(16)]}`;
+      const id = 'ural-' + Array.from(crypto.getRandomValues(new Uint8Array(8)), b => b.toString(16).padStart(2, '0')).join('');
+      let wrong = 0;
+      host = new Peer(id);
+      host.on('open', () => {
+        $('shareLink').value = location.href.split('#')[0] + '#' + id;
+        $('sharePass').value = pass;
+        status('ওপাশের অপেক্ষায়...');
+      });
+      host.on('error', () => status('সংযোগে সমস্যা হয়েছে। ফাইলটি আবার বাছুন।'));
+      host.on('connection', conn => conn.on('data', async msg => {
+        if (msg === 'done') return status('ওপাশে ফাইল পৌঁছে গেছে!');
+        if (wrong >= 5) return conn.send(JSON.stringify({ t: 'locked' }));
+        if (msg !== pass.normalize('NFC')) {
+          wrong++;
+          return conn.send(JSON.stringify({ t: wrong >= 5 ? 'locked' : 'wrong' }));
+        }
+        status('ফাইল যাচ্ছে...');
+        for (const f of files) {
+          conn.send(JSON.stringify({ t: 'meta', name: f.name, type: f.type, size: f.size, total }));
+          for (let o = 0; o < f.size; o += CHUNK) {
+            while (conn.open && conn.dataChannel.bufferedAmount > 4e6) await new Promise(r => setTimeout(r, 30));
+            if (!conn.open) return status('সংযোগ কেটে গেছে।');
+            conn.send(await f.slice(o, o + CHUNK).arrayBuffer());
+          }
+          conn.send(JSON.stringify({ t: 'end' }));
+        }
+        conn.send(JSON.stringify({ t: 'all' }));
+      }));
+    }
+
+    function receive() {
+      const id = $('receiveLink').value.trim().split('#').pop();
+      const pass = $('receivePassInput').value.trim().normalize('NFC');
+      $('downloadProgressWrap').classList.remove('hidden');
+      const status = t => $('downloadStatusText').textContent = t;
+      const progress = p => { $('downloadBar').style.width = p + '%'; $('downloadPercent').textContent = p + '%'; };
+      progress(0);
+      if (!id || !pass) return status('লিংক আর পাসওয়ার্ড দুটোই দিন।');
+      if (client) client.destroy();
+      $('files').textContent = '';
+      $('catchBtn').disabled = true;
+      let meta, parts = [], got = 0, finished = false;
+      const stop = t => { finished = true; status(t); $('catchBtn').disabled = false; };
+      status('সরাসরি যুক্ত হচ্ছে...');
+      client = new Peer();
+      const timer = setTimeout(() => stop('যুক্ত হওয়া যায়নি। অন্য নেটওয়ার্কে চেষ্টা করুন।'), 25000);
+      client.on('error', () => { clearTimeout(timer); stop('যুক্ত হওয়া যায়নি। লিংকটি দেখুন, আর পাঠানো পেজ খোলা আছে কিনা নিশ্চিত হোন।'); });
+      client.on('open', () => {
+        const conn = client.connect(id, { serialization: 'raw', reliable: true });
+        conn.on('open', () => { clearTimeout(timer); conn.send(pass); });
+        conn.on('close', () => { if (!finished) stop('সংযোগ কেটে গেছে।'); });
+        conn.on('data', d => {
+          if (typeof d !== 'string') {
+            parts.push(d); got += d.byteLength;
+            return progress(Math.floor(got / meta.total * 100));
+          }
+          const m = JSON.parse(d);
+          if (m.t === 'wrong') stop('পাসওয়ার্ড ভুল।');
+          if (m.t === 'locked') stop('৫ বার ভুল হওয়ায় লিংকটি বন্ধ হয়ে গেছে।');
+          if (m.t === 'meta') { meta = m; parts = []; status('ফাইল আসছে...'); }
+          if (m.t === 'end') {
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(new Blob(parts, { type: meta.type }));
+            a.download = meta.name;
+            a.textContent = '⬇ সেভ করুন: ' + meta.name;
+            a.className = 'block p-3 rounded-xl bg-emerald-50 text-emerald-700 font-bold break-all';
+            $('files').appendChild(a);
+            parts = [];
+          }
+          if (m.t === 'all') { progress(100); stop('ফাইল ধরা হয়েছে!'); conn.send('done'); }
+        });
+      });
+    }
+
+    if (location.hash) {
+      $('receiveLink').value = location.href;
+      $('receive-section').scrollIntoView();
+    }
+    fileInput.addEventListener('change', (e) => handleFiles(e.target.files));
+
+    ['dragenter', 'dragover'].forEach(evt => {
+      dropzone.addEventListener(evt, (e) => {
+        e.preventDefault();
+        dropzone.classList.add('border-sky-500', 'bg-sky-50/40');
+      });
+    });
+
+    ['dragleave', 'drop'].forEach(evt => {
+      dropzone.addEventListener(evt, (e) => {
+        e.preventDefault();
+        dropzone.classList.remove('border-sky-500', 'bg-sky-50/40');
+      });
+    });
+
+    dropzone.addEventListener('drop', (e) => {
+      handleFiles(e.dataTransfer.files);
+    });
+
+    function copyText(id, btn) {
+      const input = document.getElementById(id);
+      input.select();
+      input.setSelectionRange(0, 99999);
+      navigator.clipboard.writeText(input.value).catch(() => {});
+      const old = btn.textContent;
+      btn.textContent = 'কপি হয়েছে!';
+      setTimeout(() => btn.textContent = old, 1500);
+    }
+
+  </script>
+</body>
+</html>
