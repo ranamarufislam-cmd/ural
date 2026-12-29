@@ -57,14 +57,13 @@
         <span class="text-2xl font-bold tracking-tight text-slate-900">উড়াল</span>
       </a>
       <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-700">
-        <a href="#throw-section" class="hover:text-sky-700 transition"><svg class="w-4 h-4 inline-block mr-1 -mt-0.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6l6-6 6 6"/></svg>ফাইল পাঠান</a>
-        <a href="#receive-section" class="hover:text-sky-700 transition"><svg class="w-4 h-4 inline-block mr-1 -mt-0.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m-6-6l6 6 6-6"/></svg>ফাইল নেবো</a>
-        <a href="#steps-section" class="hover:text-sky-700 transition"><svg class="w-4 h-4 inline-block mr-1 -mt-0.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>কীভাবে কাজ করে</a>
-        <a href="#faq-section" class="hover:text-sky-700 transition"><svg class="w-4 h-4 inline-block mr-1 -mt-0.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9a3 3 0 115 2c-1 1-2 1-2 3M12 18h.01"/></svg>প্রশ্ন আছে?</a>
+        <a href="#throw-section" class="hover:text-sky-700 transition">ফাইল পাঠান</a>
+        <a href="#receive-section" class="hover:text-sky-700 transition">ফাইল নেবো</a>
+        <a href="#steps-section" class="hover:text-sky-700 transition">কীভাবে কাজ করে</a>
+        <a href="#faq-section" class="hover:text-sky-700 transition">প্রশ্ন আছে?</a>
       </nav>
-      <button type="button" id="langBtn" class="ml-auto mr-2 md:ml-0 px-3 py-2 rounded-full bg-white border text-sm font-bold">English</button>
-      <a href="#receive-section" class="px-4 py-2 rounded-full bg-white text-slate-900 border border-slate-200 text-sm font-semibold shadow-sm hover:bg-slate-50 transition">
-        ফাইল নেবো
+      <button type="button" id="langBtn" class="inline-flex items-center gap-1.5 ml-auto mr-2 md:ml-0 px-3 py-2 rounded-full bg-white border text-sm font-bold"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 100 18 9 9 0 000-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span id="langLabel">English</span></button>
+      <a href="#receive-section" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-slate-900 border border-slate-200 text-sm font-semibold shadow-sm hover:bg-slate-50 transition"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5l5 5 5-5M5 20h14"/></svg>ফাইল নেবো
       </a>
     </div>
   </header>
@@ -263,10 +262,14 @@
   </section>
 
   <!-- Footer -->
-  <footer class="py-10 px-5 text-center border-t border-slate-200/70 bg-white">
-    <p class="text-lg font-bold text-slate-900">উড়াল – ফাইল উড়ে যাক</p>
-    <p class="text-xs text-slate-500 mt-1">নিরাপদ • সরাসরি • কোনো অ্যাকাউন্ট ছাড়াই</p>
-    <p class="mt-4 text-sm text-slate-600"><span>তৈরি করেছেন</span> <a href="https://www.facebook.com/didarulislam.rana.5/" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 font-semibold text-slate-900 hover:text-sky-700"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="#1877f2" aria-hidden="true"><path d="M24 12a12 12 0 10-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0024 12z"/></svg>Didarul Islam Rana</a></p>
+  <footer class="py-8 px-5 border-t border-slate-200/70 bg-white">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-5 text-center sm:text-left">
+      <div>
+        <p class="text-lg font-bold text-slate-900">উড়াল – ফাইল উড়ে যাক</p>
+        <p class="text-xs text-slate-500 mt-1">নিরাপদ • সরাসরি • কোনো অ্যাকাউন্ট ছাড়াই</p>
+      </div>
+      <p class="text-sm text-slate-600 sm:text-right"><span>তৈরি করেছেন</span><br><a href="https://www.facebook.com/didarulislam.rana.5/" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 font-semibold text-slate-900 hover:text-sky-700"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="#1877f2" aria-hidden="true"><path d="M24 12a12 12 0 10-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0024 12z"/></svg>Didarul Islam Rana</a></p>
+    </div>
   </footer>
 
   <script>
@@ -477,7 +480,7 @@
         node.childNodes.forEach(paint);
       }
     }
-    function applyLang() { document.documentElement.lang = lang; paint(document.body); document.getElementById('langBtn').textContent = lang === 'en' ? 'বাংলা' : 'English'; }
+    function applyLang() { document.documentElement.lang = lang; paint(document.body); document.getElementById('langLabel').textContent = lang === 'en' ? 'বাংলা' : 'English'; }
     new MutationObserver(list => list.forEach(m => m.addedNodes.forEach(paint))).observe(document.body, { childList: true, subtree: true });
     document.getElementById('langBtn').onclick = () => { lang = lang === 'en' ? 'bn' : 'en'; try { localStorage.setItem('lang', lang); } catch (e) {} applyLang(); if (typeof tick === 'function') tick(); };
     applyLang();
